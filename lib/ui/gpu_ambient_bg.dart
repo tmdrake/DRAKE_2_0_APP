@@ -118,7 +118,7 @@ class _AmbientPainter extends CustomPainter {
 
     canvas.drawRect(
       Offset.zero & size,
-      Paint()..color = const Color(0xFF0D0618),
+      Paint()..color = const Color(0xFF07090D),
     );
 
     final liveBoost = linkState == LinkState.linked ? 1.15 : 0.85;
@@ -130,7 +130,7 @@ class _AmbientPainter extends CustomPainter {
           h * (0.22 + 0.08 * math.cos(t * 0.55)),
         ),
         w * 0.55,
-        const Color(0xFF7B2CBF),
+        const Color(0xFF7DFFB2),
       ),
       (
         Offset(
@@ -146,7 +146,7 @@ class _AmbientPainter extends CustomPainter {
           h * (0.75 + 0.06 * math.cos(t * 0.4)),
         ),
         w * 0.6,
-        const Color(0xFF00D4FF).withValues(alpha: 0.55),
+        const Color(0xFFFFB020).withValues(alpha: 0.45),
       ),
     ];
 
@@ -177,7 +177,7 @@ class _AmbientPainter extends CustomPainter {
         [
           accent.withValues(alpha: 0.0),
           accent.withValues(alpha: 0.2 * liveBoost),
-          const Color(0xFF9D4EDD).withValues(alpha: 0.16 * liveBoost),
+          const Color(0xFF7DFFB2).withValues(alpha: 0.16 * liveBoost),
           accent.withValues(alpha: 0.0),
         ],
         const [0.0, 0.35, 0.65, 1.0],
@@ -196,8 +196,8 @@ class _AmbientPainter extends CustomPainter {
           math.max(w, h) * 0.85,
           [
             Colors.transparent,
-            const Color(0xFF0D0618).withValues(alpha: 0.5),
-            const Color(0xFF0D0618).withValues(alpha: 0.9),
+            const Color(0xFF07090D).withValues(alpha: 0.5),
+            const Color(0xFF07090D).withValues(alpha: 0.9),
           ],
           const [0.35, 0.75, 1.0],
         ),

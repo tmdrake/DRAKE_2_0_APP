@@ -5,6 +5,7 @@ import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 
 import 'ble/ble_link_service.dart';
 import 'ble/suit_state.dart';
+import 'ui/chassis.dart';
 import 'ui/home_shell.dart';
 
 void main() {
@@ -183,19 +184,7 @@ class _DrakeAppState extends State<DrakeApp> {
       child: MaterialApp(
         title: 'Drake 2.0',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          brightness: Brightness.dark,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF7B2CBF),
-            brightness: Brightness.dark,
-            primary: const Color(0xFF9D4EDD),
-            secondary: const Color(0xFF00D4FF),
-            surface: const Color(0xFF1A0B2E),
-          ),
-          // Transparent so GpuAmbientBg shows through Scaffold.
-          scaffoldBackgroundColor: Colors.transparent,
-        ),
+        theme: Chassis.theme(),
         home: _ready
             ? HomeShell(link: _link)
             : const Scaffold(

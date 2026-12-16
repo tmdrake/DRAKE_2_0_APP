@@ -1,7 +1,7 @@
 name: drake_2_0_app
 description: TMDrake Drake 2.0 Companion App - easy BLE control for the dragonsuit tail.
 publish_to: 'none'
-version: 0.3.1+8
+version: 0.3.2+9
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -24,5 +24,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/tmdrake_head.png
+    - assets/drakie_head.png
     - assets/tmdrake_badge.png
     - assets/tmdrake_icon.png
+    # Source mark from branding upload (mirrored into icon/head above)
+    - "assets/TMDRAKE_ICON 150x150.png"

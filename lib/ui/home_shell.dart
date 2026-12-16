@@ -4,7 +4,9 @@ import 'package:flutter/services.dart';
 import '../ble/ble_link_service.dart';
 import '../ble/nus_constants.dart';
 import '../ble/suit_state.dart';
+import 'chassis.dart';
 import 'gpu_ambient_bg.dart';
+import 'rfmon_boards.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key, required this.link});
@@ -52,12 +54,12 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: const Color(0xFF9D4EDD).withValues(alpha: 0.7),
+          color: Chassis.green.withValues(alpha: 0.7),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF9D4EDD).withValues(alpha: 0.25),
+            color: Chassis.green.withValues(alpha: 0.22),
             blurRadius: 6,
             spreadRadius: 0.5,
           ),
@@ -65,17 +67,17 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       ),
       child: ClipOval(
         child: Image.asset(
-          'assets/tmdrake_head.png',
+          'assets/drakie_head.png',
           width: size,
           height: size,
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) => Container(
-            color: const Color(0xFF1A0B2E),
+            color: Chassis.panel,
             alignment: Alignment.center,
             child: Icon(
               Icons.pets,
               size: size * 0.55,
-              color: const Color(0xFF9D4EDD),
+              color: Chassis.green,
             ),
           ),
         ),
@@ -95,9 +97,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   Color _linkColor(LinkState s, ColorScheme cs) {
     switch (s) {
       case LinkState.linked:
-        return Colors.lightGreenAccent;
+        return Chassis.green;
       case LinkState.stale:
-        return Colors.orangeAccent;
+        return Chassis.amber;
       case LinkState.scanning:
       case LinkState.connecting:
       case LinkState.retrying:
@@ -130,20 +132,16 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF1A0B2E),
+        backgroundColor: Chassis.panel,
         title: Row(
           children: [
             _headCircle(size: 48),
             const SizedBox(width: 12),
-            const Expanded(
-              child: Text(
-                'Drake 2.0',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
+            const Expanded(child: DrakeMark()),
           ],
         ),
         content: Text(
+          '$tmdrakeSlogan\n\n'
           'TMDrake companion · v$appVersionLabel\n'
           'BLE NUS control for TMDrake_tail\n'
           'Contract $contractVersionLabel\n\n'
@@ -168,9 +166,9 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     final live = link.linkState == LinkState.linked;
 
     final accent = live
-        ? Colors.lightGreenAccent
+        ? Chassis.green
         : link.linkState == LinkState.stale
-            ? Colors.orangeAccent
+            ? Chassis.amber
             : cs.secondary;
 
     return Scaffold(
@@ -182,10 +180,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           children: [
             _headCircle(size: 36),
             const SizedBox(width: 10),
-            const Text(
-              'Drake 2.0',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            const DrakeMark(),
           ],
         ),
         centerTitle: true,
@@ -309,8 +304,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
                         color: live
-                            ? Colors.green.shade900.withValues(alpha: 0.4)
-                            : Colors.orange.shade900.withValues(alpha: 0.35),
+                            ? Chassis.green.withValues(alpha: 0.12)
+                            : Chassis.amber.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(
@@ -320,9 +315,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
-                          color: live
-                              ? Colors.lightGreenAccent
-                              : Colors.orangeAccent,
+                          color: live ? Chassis.green : Chassis.amber,
                         ),
                       ),
                     )
@@ -376,6 +369,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                   _buildControlTab(cs, s),
                   _buildStatusTab(cs, s),
                   _buildSettingsTab(cs, s),
+                  const RfmonBoards(),
                 ],
               ),
             ),
@@ -386,7 +380,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
-        backgroundColor: const Color(0xCC0D0618),
+        backgroundColor: const Color(0xCC07090D),
         surfaceTintColor: Colors.transparent,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.tune), label: 'Control'),
@@ -395,6 +389,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             label: 'Status',
           ),
           NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+          NavigationDestination(icon: Icon(Icons.wifi_tethering), label: 'Boards'),
         ],
       ),
     );
@@ -1256,7 +1251,7 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     double val = HSVColor.fromColor(s.baseColor).value.clamp(0.0, 1.0);
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF1A0B2E),
+      backgroundColor: Chassis.panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

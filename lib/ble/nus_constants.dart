@@ -8,8 +8,11 @@ final Guid nusTxUuid = Guid('6E400003-B5A3-F393-E0A9-E50E24DCCA9E'); // tail →
 const String targetDeviceName = 'TMDrake_tail';
 
 /// Contract + app version strings (shown in About).
-const String appVersionLabel = '0.3.1';
+const String appVersionLabel = '0.3.2';
 const String contractVersionLabel = 'APP_INTERFACE v2.0';
+
+/// Drakie / TMDrake slogan.
+const String tmdrakeSlogan = 'Cute first, engineer second, scary never.';
 
 /// Heartbeat interval while linked (requirement: 2–5 s).
 /// Slightly under 3s so we get multiple HB chances before STALE.

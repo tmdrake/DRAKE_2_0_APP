@@ -1,8 +1,14 @@
 # TMDrake branding — companion app
 
-Purple-dragon look for Drake 2.0. Use these colors and assets so the phone UI matches the suit identity.
+The phone chrome matches the RFMON site: dark chassis, monospace mark, green readouts. Suit LED themes stay on the tail and are not the app chrome.
 
-**Art credit:** badge art by *marymouse* (source file provided by project).
+**Slogan:** Cute first, engineer second, scary never.
+
+**Name:** Drake. People mostly say Dragon. Fursona: Drakie / TMDrake. Badge: Drake Sanchez.
+
+**Pronouns:** not locked. He/him is common; prefer **Drake** / **Dragon** / **the derg** over stacking pronouns.
+
+**Art credit:** badge art by *marymouse* (source file provided by project). Other badge: UnoRaccoonArt “Smartest Durg in the multiverse” (FA 59661726).
 
 ---
 
@@ -10,16 +16,14 @@ Purple-dragon look for Drake 2.0. Use these colors and assets so the phone UI ma
 
 | Role | Hex | Notes |
 |------|-----|--------|
-| Scaffold / void | `#0D0618` | App background |
-| Surface | `#1A0B2E` | Cards, sheets |
-| Surface high | `#2A1A40` | Buttons, chips |
-| Primary (purple) | `#9D4EDD` | Theme 0 / brand |
-| Primary deep | `#7B2CBF` | Seed / accents |
-| Secondary (cyan) | `#00D4FF` | Live / linked / meters |
-| Fire accent | `#FF3C00` | Theme 1 |
-| Gold accent | `#FFB428` | Theme 3 / Flash |
-| On-dark text | `#F0E6FF` | Primary text |
-| Muted | `#A090B8` | Secondary text |
+| Chassis | `#07090D` | App background. Site `--bg`. |
+| Panel | `#10151C` | Cards, sheets. Site `--panel`. |
+| Line | `#243044` | Borders. Site `--line`. |
+| Readout | `#7DFFB2` | Primary, linked, the KE in DRAKE. Site `--green`. |
+| Amber | `#FFB020` | Waiting, stale. Site `--amber`. |
+| Ink | `#E6EEF6` | Primary text. Site `--ink`. |
+| Muted | `#8B9BB0` | Secondary text. Site `--muted`. |
+| On readout | `#04140C` | Text on a green button. |
 
 ### Firmware theme map (keep UI circles exact)
 
@@ -101,6 +105,7 @@ flutter:
 
 - **AppBar** — head portrait in a circle (~34–40 px) or small full badge
 - **About** — large head or full badge + “TMDrake / Drake 2.0”
+- **Slogan** — “Cute first, engineer second, scary never.” (About, bios, badges)
 - **Connected chip** — cyan + optional tiny head mark
 - **Launcher** — adaptive icon (void bg + dragon FG)
 
